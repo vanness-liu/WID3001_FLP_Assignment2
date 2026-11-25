@@ -8,11 +8,21 @@ A Prolog family database of the British royal family, with derived rules, extend
 
 | Role | Name | Student ID | Owns in `family.pl` |
 |------|------|------------|---------------------|
-| Person A | _TBD_ | _TBD_ | Section 1: facts |
-| Person B | _TBD_ | _TBD_ | Section 2: rules |
-| Person C | _TBD_ | _TBD_ | Section 3: extended database |
+| Person A | _TBD_ | _TBD_ | Facts for the 12 people; rules 1–2 (`husband`, `person`); README |
+| Person B | _TBD_ | _TBD_ | Rules 3–5 (`mother`, `father`, `sibling`, `brother`) |
+| Person C | _TBD_ | _TBD_ | Rule 6 (`ancestor`); the two new children; final warning check and screenshots |
 
-**Student ID used for Section 3: `23005021`**. Its last digit is **1 (odd)**, so the new children `x_23005021` and `y_23005021` are children of **edward** and **sophie**.
+## The contract
+
+Everyone codes against these. **Don't rename any predicate or atom without telling the group first.**
+
+- **Student ID for Section 3: `23005021`**. Its last digit is **1 (odd)**, so the new children are children of **edward** and **sophie**.
+- **New children's atoms:** `x_23005021` and `y_23005021`.
+- **Argument order:**
+  - `parent(Parent, Child)`: parent first, for example `parent(diana, william)`.
+  - `wife(Wife, Husband)`: also covers past wives.
+  - `husband(Man, Woman)`, `mother(Mother, Child)`, `father(Father, Child)`, `sibling(Sibling1, Sibling2, Parent)`, `brother(Brother, Person)`, `ancestor(Predecessor, Successor)`.
+- **Scratch facts:** B and C may test with a local `scratch*.pl` file until A's facts are pushed. It's git-ignored, so never force-add it.
 
 ## Requirements
 
@@ -25,12 +35,13 @@ A Prolog family database of the British royal family, with derived rules, extend
 The file is split into commented sections, one per owner. **Edit only inside your own section** so merges don't conflict.
 
 ```
-% ===== SECTION 1: FACTS (Person A) =====
-% ===== SECTION 2: RULES (Person B) =====
-% ===== SECTION 3: EXTENDED DATABASE (Person C) =====
+% ===== FACTS (Person A) =====
+% ===== RULES 1-2 (Person A) =====
+% ===== RULES 3-5 (Person B) =====
+% ===== RULE 6 (Person C) =====
 ```
 
-The `:- discontiguous male/1, female/1, parent/2.` directive at the top is needed: sections 1 and 3 both add clauses to those predicates, and without it SWI-Prolog warns that the clauses are not together.
+The one exception: Person C adds the new children's `male`/`female`/`parent` facts **inside the FACTS section, next to the existing facts of the same predicate**. If they go anywhere else, SWI-Prolog warns that the clauses are not together. Do this only after A's facts are pushed, and tell A before you push.
 
 Check your work before pushing:
 
@@ -62,7 +73,7 @@ Use **ground facts only**:
 - `parent(P, C)`: P is a parent of C. For example, `parent(diana, william)`, **not** the other way round.
 - `wife(W, H)`: W is (or was) the wife of H.
 
-## 2) Rules (Person B)
+## 2) Rules (A: 1–2, B: 3–5, C: 6)
 
 1. `husband(Man, Woman)`: derived from the database. **Do not** list husbands as facts.
 2. `person(P)`: P is either male or female.
@@ -73,7 +84,7 @@ Use **ground facts only**:
 
 ## 3) Extend the database (Person C)
 
-- Add two children: `x_23005021` and `y_23005021`.
+- Add two children: `x_23005021` and `y_23005021`, placed next to the existing facts (see above).
 - Add a gender fact for each (genders are our choice).
 - Add **both** parent facts for each child: `edward` and `sophie`.
 
