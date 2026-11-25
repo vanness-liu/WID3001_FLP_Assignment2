@@ -10,23 +10,50 @@
 % Person C adds x_23005021 / y_23005021 facts here, next to the others.
 
 % male/1
-
+male(william).
+male(harry).
+male(charles).
+male(george).
+male(philip).
+male(edward).
+male(james).
 
 % female/1
-
+female(diana).
+female(camilla).
+female(elizabeth).
+female(sophie).
+female(louise).
 
 % parent(Parent, Child)
-
+parent(george, elizabeth).
+parent(elizabeth, charles).
+parent(philip, charles).
+parent(elizabeth, edward).
+parent(philip, edward).
+parent(charles, william).
+parent(diana, william).
+parent(charles, harry).
+parent(diana, harry).
+parent(edward, louise).
+parent(sophie, louise).
+parent(edward, james).
+parent(sophie, james).
 
 % wife(Wife, Husband)
-
+wife(elizabeth, philip).
+wife(diana, charles).
+wife(camilla, charles).
+wife(sophie, edward).
 
 % ===== RULES 1-2 (Person A) =====
 
 % husband(Man, Woman)
-
+husband(Man, Woman) :- wife(Woman, Man).
 
 % person(P)
+person(P) :- male(P).
+person(P) :- female(P).
 
 
 % ===== RULES 3-5 (Person B) =====
