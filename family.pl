@@ -56,15 +56,30 @@ person(P) :- male(P).
 person(P) :- female(P).
 
 
+
 % ===== RULES 3-5 (Person B) =====
 
-% mother(Mother, Child), father(Father, Child)
+% mother(Mother, Child)
+mother(Mother, Child) :-
+    female(Mother),
+    parent(Mother, Child).
 
+% father(Father, Child)
+father(Father, Child) :-
+    male(Father),
+    parent(Father, Child).
 
 % sibling(Sibling1, Sibling2, Parent)
-
+sibling(Sibling1, Sibling2, Parent) :-
+    parent(Parent, Sibling1),
+    parent(Parent, Sibling2),
+    Sibling1 \= Sibling2.
 
 % brother(Brother, Person)
+brother(Brother, Person) :-
+    male(Brother),
+    sibling(Brother, Person, _).
+
 
 
 % ===== RULE 6 (Person C) =====
