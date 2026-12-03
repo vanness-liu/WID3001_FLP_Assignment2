@@ -17,6 +17,7 @@ male(george).
 male(philip).
 male(edward).
 male(james).
+male(x_23005021). 
 
 % female/1
 female(diana).
@@ -24,6 +25,7 @@ female(camilla).
 female(elizabeth).
 female(sophie).
 female(louise).
+female(y_23005021). 
 
 % parent(Parent, Child)
 parent(george, elizabeth).
@@ -39,6 +41,10 @@ parent(edward, louise).
 parent(sophie, louise).
 parent(edward, james).
 parent(sophie, james).
+parent(edward, x_23005021).
+parent(sophie, x_23005021).
+parent(edward, y_23005021).
+parent(sophie, y_23005021).
 
 % wife(Wife, Husband)
 wife(elizabeth, philip).
@@ -85,4 +91,9 @@ brother(Brother, Person) :-
 % ===== RULE 6 (Person C) =====
 
 % ancestor(Predecessor, Successor)
+ancestor(Predecessor, Successor) :-
+    parent(Predecessor, Successor).
+ancestor(Predecessor, Successor) :-
+    parent(Predecessor, Middle),
+    ancestor(Middle, Successor).
 
