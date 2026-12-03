@@ -7,7 +7,6 @@
 */
 
 % ===== FACTS (Person A) =====
-% Person C adds x_23005021 / y_23005021 facts here, next to the others.
 
 % male/1
 male(william).
@@ -17,7 +16,7 @@ male(george).
 male(philip).
 male(edward).
 male(james).
-male(x_23005021). 
+male(x_23005021).
 
 % female/1
 female(diana).
@@ -25,7 +24,7 @@ female(camilla).
 female(elizabeth).
 female(sophie).
 female(louise).
-female(y_23005021). 
+female(y_23005021).
 
 % parent(Parent, Child)
 parent(george, elizabeth).
