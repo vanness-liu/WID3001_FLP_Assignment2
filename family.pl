@@ -51,18 +51,12 @@ wife(diana, charles).
 wife(camilla, charles).
 wife(sophie, edward).
 
-% ===== RULES 1-2 (Person A) =====
-
 % husband(Man, Woman)
 husband(Man, Woman) :- wife(Woman, Man).
 
 % person(P)
 person(P) :- male(P).
 person(P) :- female(P).
-
-
-
-% ===== RULES 3-5 (Person B) =====
 
 % mother(Mother, Child)
 mother(Mother, Child) :-
@@ -85,14 +79,9 @@ brother(Brother, Person) :-
     male(Brother),
     sibling(Brother, Person, _).
 
-
-
-% ===== RULE 6 (Person C) =====
-
 % ancestor(Predecessor, Successor)
 ancestor(Predecessor, Successor) :-
     parent(Predecessor, Successor).
 ancestor(Predecessor, Successor) :-
     parent(Predecessor, Middle),
     ancestor(Middle, Successor).
-
