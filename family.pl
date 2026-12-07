@@ -6,8 +6,6 @@
     - Section 3 Student ID: 23005021 (odd) -> new children's parents: edward, sophie
 */
 
-% ===== FACTS (Person A) =====
-
 % male/1
 male(william).
 male(harry).
