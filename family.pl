@@ -75,7 +75,8 @@ sibling(Sibling1, Sibling2, Parent) :-
 % brother(Brother, Person)
 brother(Brother, Person) :-
     male(Brother),
-    sibling(Brother, Person, _).
+    person(Person),
+    once(sibling(Brother, Person, _)).
 
 % ancestor(Predecessor, Successor)
 ancestor(Predecessor, Successor) :-
